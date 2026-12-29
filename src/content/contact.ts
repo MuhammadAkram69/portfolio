@@ -14,7 +14,7 @@ export const contact = {
   emailCta: "Send an email",
   upworkCta: { label: "Hire me on Upwork", href: upwork },
   emailLabel: "Email",
-  email: "makram6926@gmail.com",
+  email: "makram6925@gmail.com",
   roleLabel: "Role",
   role: site.role,
   locationLabel: "Based in",
