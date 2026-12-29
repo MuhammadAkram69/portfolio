@@ -1,0 +1,61 @@
+/* Toptal's own badge styles, scoped so they cannot affect the rest of the site. */
+.frame,
+.badge {
+  clip-path: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%);
+}
+
+.frame {
+  display: inline-block;
+  padding: 6px;
+  background: #25a9ef;
+}
+
+.badge {
+  display: flex;
+  width: 200px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 0 40px;
+  color: #fff;
+  text-align: center;
+  font-family: proxima-nova, Arial, sans-serif;
+  background: linear-gradient(153deg, #0667ff 18%, #204ecf 40%, #0f256e 80%);
+}
+
+.title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rule {
+  width: 120px;
+  height: 1px;
+  background: #25a9ef;
+}
+
+.vetted {
+  margin-bottom: -6px;
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 20px;
+  border-radius: 6px;
+  background: #296bff;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 0.5px;
+  text-underline-offset: 2px;
+}
+
+.link:focus-visible {
+  outline-color: #fff;
+  outline-offset: 2px;
+}

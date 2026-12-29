@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #050506;
+  --color-surface: #101013;
+  --color-border: #232327;
+  --color-foreground: #f4f4f5;
+  --color-muted: #a1a1aa;
+  --color-heading-end: #6b7280;
+  --color-accent: #cfc9bb;
+  --color-accent-foreground: #141310;
+  --color-cream: #ebe5da;
+
+  --text-display: clamp(3.25rem, 13.4vw, 17rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.05em;
+  --text-display--font-weight: 900;
+
+  /* "What I can do", "Get in touch", "Selected work", project names */
+  --text-title: clamp(2.75rem, 6.3vw, 8rem);
+  --text-title--line-height: 0.95;
+  --text-title--letter-spacing: -0.04em;
+  --text-title--font-weight: 900;
+  --text-feature: clamp(4.5rem, 10vw, 13rem);
+  --text-feature--line-height: 0.9;
+  --text-feature--letter-spacing: -0.05em;
+  --text-feature--font-weight: 900;
+  --text-feature-sub: clamp(1.875rem, 3.7vw, 4.75rem);
+  --text-feature-sub--line-height: 1.15;
+  --text-feature-sub--letter-spacing: -0.02em;
+  --text-heading-lg: clamp(2.75rem, 5.2vw, 6.5rem);
+  --text-heading-lg--line-height: 1;
+  --text-heading-lg--letter-spacing: -0.05em;
+  --text-heading-lg--font-weight: 900;
+  --text-heading: clamp(2.5rem, 4.2vw, 5.5rem);
+  --text-heading--line-height: 1;
+  --text-heading--letter-spacing: -0.05em;
+  --text-heading--font-weight: 900;
+  --text-service: clamp(1.0625rem, 1.65vw, 2rem);
+  --text-service--line-height: 1.3;
+  --text-project: clamp(1.875rem, 3.2vw, 4rem);
+  --text-project--line-height: 1.1;
+  --text-project--letter-spacing: -0.035em;
+  --text-project--font-weight: 900;
+}
+
+@theme inline {
+  --font-sans: var(--font-noto-sans);
+  --font-sans-italic: var(--font-noto-sans-italic);
+  --font-serif: var(--font-source-serif);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4rem;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* The loader shows only while the head script's data-loader flag is set. */
+.loader {
+  display: none;
+}
+
+html[data-loader] {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+
+  .loader {
+    display: flex;
+  }
+}
+
+/* Skill rows: each copy slides by its own width, so the loop has no seam. */
+@media (prefers-reduced-motion: no-preference) {
+  .marquee {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+
+  .marquee-group {
+    animation: marquee var(--marquee-time) linear infinite;
+  }
+
+  .marquee-right .marquee-group {
+    animation-direction: reverse;
+  }
+
+  .marquee:hover .marquee-group {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* While the intro plays, its own title stands in for the hero's. */
+html[data-loader]:not([data-skip]) [data-hero-title] {
+  opacity: 0;
+}
+
+/* Fades in after the title has settled; the nav follows the portrait. */
+.intro-fade {
+  transition: opacity 0.9s ease-out;
+}
+
+.intro-fade-late {
+  transition-delay: 1.4s;
+}
+
+html[data-skip] .intro-fade {
+  transition-delay: 0s;
+}
+
+html[data-loader]:not([data-skip]) .intro-fade {
+  opacity: 0;
+  transition: none;
+}
+
+html[data-particles] .portrait-image {
+  opacity: 0;
+}
+
+/* Padding keeps descenders and the tightly tracked last letter unclipped. */
+@utility heading-gradient {
+  padding-right: 0.06em;
+  padding-bottom: 0.15em;
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-foreground) 25%,
+    var(--color-heading-end) 86%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/* Thin serif italic word inside a heavy heading. */
+@utility accent-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Line under the nav that fills with the page's scroll position. */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    transform-origin: left;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Darkens the particles around text that sits on top of them. */
+@utility text-halo {
+  text-shadow:
+    0 0 4px var(--color-background),
+    0 0 8px var(--color-background),
+    0 0 14px var(--color-background),
+    0 0 24px var(--color-background);
+}
